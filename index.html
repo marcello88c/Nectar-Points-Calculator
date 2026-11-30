@@ -1,0 +1,64 @@
+
+<main class="nectar-app">
+  <header class="nectar-header">
+    <div class="nectar-brand">
+      <div class="nectar-logo">nectar</div>
+      <div>
+        <h1>Points calculator</h1>
+        <p>Your points. Your rewards. All adding up.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="nectar-content">
+    <div class="nectar-field">
+      <label for="current">Current points</label>
+      <div class="input-wrap">
+        <input id="current" type="number" min="0" step="1" value="0">
+        <span>POINTS</span>
+      </div>
+    </div>
+
+    <div class="nectar-field">
+      <label for="pending">Points to be added</label>
+      <div class="input-wrap">
+        <input id="pending" type="number" min="0" step="1" value="0">
+        <span>POINTS</span>
+      </div>
+    </div>
+
+    <section class="nectar-result">
+      <div class="result-label">TOTAL FUTURE BALANCE</div>
+      <div class="total" id="total">0 points</div>
+
+      <div class="result-divider"></div>
+
+      <div class="result-row">
+        <span>Current balance</span>
+        <strong id="currentSummary">0</strong>
+      </div>
+
+      <div class="result-row">
+        <span>Points to be added</span>
+        <strong id="pendingSummary">+0</strong>
+      </div>
+
+      <div class="cash-row">
+        <span>Estimated Nectar value</span>
+        <strong id="cash">£0.00</strong>
+      </div>
+    </section>
+
+    <div class="nectar-actions">
+      <button id="reset" type="button">Reset values</button>
+      <button id="copy" type="button">Copy total</button>
+    </div>
+
+    <p class="nectar-note">
+      Illustrative value based on 200 Nectar points = £1.
+      Actual redemption value may vary.
+    </p>
+  </div>
+
+  <div class="nectar-footer"></div>
+</main>
