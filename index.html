@@ -1,14 +1,320 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="theme-color" content="#40166b">
   <title>Nectar Points Calculator</title>
 
-  <!-- Nectar stylesheet -->
-  <link rel="stylesheet" href="./style.css">
+  <style>
+    :root {
+      --nectar-purple: #40166b;
+      --nectar-light: #f2eafa;
+      --nectar-pink: #ec5a9d;
+      --nectar-yellow: #f3b323;
+      --nectar-text: #241b2d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 10% 5%, #eadcf6 0, transparent 34%),
+        linear-gradient(145deg, #f8f4fb, #fff 70%);
+      color: var(--nectar-text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    .nectar-app {
+      width: min(100%, 480px);
+      margin: 0 auto;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e9e0ef;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px #32104b18;
+    }
+
+    .nectar-header {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 28px 29px;
+      color: white;
+      background: var(--nectar-purple);
+    }
+
+    .nectar-header::after {
+      position: absolute;
+      top: -95px;
+      right: -60px;
+      width: 190px;
+      height: 190px;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px #ffffff0a, 0 0 0 48px #ffffff08;
+      content: "";
+      pointer-events: none;
+    }
+
+    .nectar-brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .nectar-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px 10px;
+      border-radius: 17px 17px 17px 5px;
+      background: white;
+      color: var(--nectar-purple);
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: -1.2px;
+      line-height: 1;
+    }
+
+    .nectar-header h1 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.15;
+      letter-spacing: -0.45px;
+    }
+
+    .nectar-header p {
+      margin: 6px 0 0;
+      color: #e5d8ef;
+      font-size: 13px;
+    }
+
+    .nectar-content {
+      padding: 25px 28px 24px;
+    }
+
+    .nectar-field {
+      margin-bottom: 19px;
+    }
+
+    .nectar-field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #352443;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 76px 14px 15px;
+      border: 1.5px solid #ded5e5;
+      border-radius: 14px;
+      outline: none;
+      background: white;
+      color: #291b35;
+      font: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-wrap input:focus {
+      border-color: #6d3c91;
+      box-shadow: 0 0 0 4px #6d3c911c;
+    }
+
+    .input-wrap span {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      color: #7c6d86;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+    }
+
+    .nectar-result {
+      margin-top: 25px;
+      padding: 21px;
+      border: 1px solid #e6d8f1;
+      border-radius: 20px;
+      background: var(--nectar-light);
+    }
+
+    .result-label {
+      color: #604078;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+
+    .total {
+      margin: 8px 0 2px;
+      color: var(--nectar-purple);
+      font-size: clamp(35px, 9vw, 45px);
+      font-weight: 850;
+      letter-spacing: -1.7px;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total small {
+      color: #725a83;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .result-divider {
+      height: 1px;
+      margin: 18px 0;
+      background: #d9c9e5;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0;
+      color: #5d4a69;
+      font-size: 14px;
+    }
+
+    .result-row strong {
+      color: #321b43;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cash-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 17px;
+      padding-top: 15px;
+      border-top: 1px solid #d9c9e5;
+    }
+
+    .cash-row span {
+      color: #574365;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .cash-row strong {
+      color: var(--nectar-purple);
+      font-size: 29px;
+      letter-spacing: -0.8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nectar-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    .nectar-actions button {
+      flex: 1;
+      min-height: 46px;
+      padding: 12px 15px;
+      border: 0;
+      border-radius: 13px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.12s;
+    }
+
+    .nectar-actions button:hover {
+      filter: brightness(1.07);
+    }
+
+    .nectar-actions button:active {
+      transform: scale(0.98);
+    }
+
+    .nectar-actions button:focus-visible {
+      outline: 3px solid var(--nectar-yellow);
+      outline-offset: 3px;
+    }
+
+    .reset-button {
+      background: var(--nectar-purple);
+      color: white;
+    }
+
+    .copy-button {
+      background: #f0ebf4;
+      color: #4b3659;
+    }
+
+    .nectar-note {
+      margin: 17px 5px 0;
+      color: #85798c;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .nectar-footer {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        var(--nectar-purple) 0 72%,
+        var(--nectar-pink) 72% 86%,
+        var(--nectar-yellow) 86% 100%
+      );
+    }
+
+    @media (max-width: 480px) {
+      body {
+        display: block;
+        padding: 14px;
+      }
+
+      .nectar-app {
+        margin: 10px auto;
+        border-radius: 23px;
+      }
+
+      .nectar-header {
+        padding: 23px 22px 26px;
+      }
+
+      .nectar-content {
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -17,7 +323,7 @@
 
     <header class="nectar-header">
       <div class="nectar-brand">
-        <div class="nectar-logo">nectar</div>
+        <div class="nectar-logo" aria-label="Nectar">nectar</div>
         <div>
           <h1>Points calculator</h1>
           <p>Your points. Your rewards. All adding up.</p>
@@ -30,7 +336,14 @@
       <div class="nectar-field">
         <label for="current">Current points</label>
         <div class="input-wrap">
-          <input id="current" type="number" min="0" step="1" value="0">
+          <input
+            id="current"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            value="0"
+          >
           <span>POINTS</span>
         </div>
       </div>
@@ -38,7 +351,14 @@
       <div class="nectar-field">
         <label for="pending">Points to be added</label>
         <div class="input-wrap">
-          <input id="pending" type="number" min="0" step="1" value="0">
+          <input
+            id="pending"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            value="0"
+          >
           <span>POINTS</span>
         </div>
       </div>
@@ -49,7 +369,9 @@
           TOTAL FUTURE BALANCE
         </div>
 
-        <div class="total" id="total">0 points</div>
+        <div class="total" id="total">
+          0 <small>points</small>
+        </div>
 
         <div class="result-divider"></div>
 
@@ -71,23 +393,107 @@
       </section>
 
       <div class="nectar-actions">
-        <button id="reset" type="button">Reset values</button>
-        <button id="copy" type="button">Copy total</button>
+        <button class="reset-button" id="reset" type="button">
+          Reset values
+        </button>
+
+        <button class="copy-button" id="copy" type="button">
+          Copy total
+        </button>
       </div>
 
       <p class="nectar-note">
         Illustrative value based on 200 Nectar points = £1.
-        Actual redemption value may vary.
+        Actual redemption value may vary by reward or offer.
       </p>
 
     </div>
 
-    <div class="nectar-footer"></div>
+    <div class="nectar-footer" aria-hidden="true"></div>
 
   </main>
 
-  <!-- Calculator functionality -->
-  <script src="./index.js"></script>
+  <script>
+    (() => {
+      const currentInput = document.getElementById("current");
+      const pendingInput = document.getElementById("pending");
+      const totalOutput = document.getElementById("total");
+      const currentSummary = document.getElementById("currentSummary");
+      const pendingSummary = document.getElementById("pendingSummary");
+      const cashOutput = document.getElementById("cash");
+      const resetButton = document.getElementById("reset");
+      const copyButton = document.getElementById("copy");
+
+      const formatPoints = (value) =>
+        value.toLocaleString("en-GB", {
+          maximumFractionDigits: 0
+        });
+
+      const readPoints = (input) => {
+        const value = Number(input.value);
+
+        if (!Number.isFinite(value) || value < 0) {
+          return 0;
+        }
+
+        return Math.floor(value);
+      };
+
+      function updateCalculator() {
+        const current = readPoints(currentInput);
+        const pending = readPoints(pendingInput);
+        const total = current + pending;
+
+        totalOutput.replaceChildren(
+          document.createTextNode(formatPoints(total) + " ")
+        );
+
+        const unit = document.createElement("small");
+        unit.textContent = "points";
+        totalOutput.appendChild(unit);
+
+        currentSummary.textContent = formatPoints(current);
+        pendingSummary.textContent = "+" + formatPoints(pending);
+
+        cashOutput.textContent = new Intl.NumberFormat("en-GB", {
+          style: "currency",
+          currency: "GBP"
+        }).format(total / 200);
+      }
+
+      [currentInput, pendingInput].forEach((input) => {
+        input.addEventListener("input", updateCalculator);
+        input.addEventListener("change", updateCalculator);
+      });
+
+      resetButton.addEventListener("click", () => {
+        currentInput.value = "0";
+        pendingInput.value = "0";
+        updateCalculator();
+      });
+
+      copyButton.addEventListener("click", async () => {
+        const total =
+          readPoints(currentInput) + readPoints(pendingInput);
+
+        const text =
+          `Future Nectar balance: ${formatPoints(total)} points (£${(total / 200).toFixed(2)})`;
+
+        try {
+          await navigator.clipboard.writeText(text);
+          copyButton.textContent = "Copied!";
+        } catch {
+          copyButton.textContent = "Copy unavailable";
+        }
+
+        window.setTimeout(() => {
+          copyButton.textContent = "Copy total";
+        }, 1600);
+      });
+
+      updateCalculator();
+    })();
+  </script>
 
 </body>
 </html>
